@@ -1,0 +1,363 @@
+:root {
+  --bg-top: #ffe8f1;
+  --bg-bottom: #dff6ff;
+  --card: #fffaf2;
+  --ink: #4d342c;
+  --puppy: #f6c982;
+  --puppy-dark: #c98645;
+  --cream: #fff2d8;
+  --pink: #ff9eb5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.8) 0 12%, transparent 13%),
+    linear-gradient(135deg, var(--bg-top), var(--bg-bottom));
+}
+
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+.puppy-card {
+  position: relative;
+  width: min(360px, 100%);
+  overflow: hidden;
+  padding: 34px 28px 30px;
+  text-align: center;
+  background: var(--card);
+  border: 4px solid #ffffff;
+  border-radius: 34px;
+  box-shadow: 0 24px 60px rgba(98, 68, 58, 0.18);
+}
+
+.puppy-card::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 2px dashed rgba(201, 134, 69, 0.22);
+  border-radius: 25px;
+  pointer-events: none;
+}
+
+.eyebrow {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #d77b91;
+}
+
+h1 {
+  position: relative;
+  z-index: 1;
+  margin: 8px 0 18px;
+  font-size: 2.35rem;
+  line-height: 1;
+}
+
+.dog {
+  position: relative;
+  width: 230px;
+  height: 245px;
+  margin: 0 auto 18px;
+}
+
+.head {
+  position: absolute;
+  z-index: 3;
+  top: 18px;
+  left: 50%;
+  width: 160px;
+  height: 145px;
+  transform: translateX(-50%);
+  background: var(--puppy);
+  border: 5px solid var(--ink);
+  border-radius: 48% 48% 44% 44%;
+  box-shadow: inset -12px -12px 0 rgba(180, 111, 55, 0.13);
+}
+
+.ear {
+  position: absolute;
+  z-index: 2;
+  top: 32px;
+  width: 58px;
+  height: 92px;
+  background: var(--puppy-dark);
+  border: 5px solid var(--ink);
+  border-radius: 56% 56% 62% 62%;
+  transform-origin: top center;
+}
+
+.ear-left {
+  left: 28px;
+  transform: rotate(-28deg);
+}
+
+.ear-right {
+  right: 28px;
+  transform: rotate(28deg);
+}
+
+.spot {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  width: 58px;
+  height: 54px;
+  background: var(--cream);
+  border-radius: 0 0 70% 42%;
+}
+
+.eye {
+  position: absolute;
+  top: 58px;
+  width: 17px;
+  height: 21px;
+  background: var(--ink);
+  border-radius: 50%;
+  animation: blink 4s infinite;
+}
+
+.eye::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 5px;
+  height: 5px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.eye-left {
+  left: 45px;
+}
+
+.eye-right {
+  right: 45px;
+}
+
+.snout {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 72px;
+  height: 54px;
+  transform: translateX(-50%);
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 48% 48% 46% 46%;
+}
+
+.nose {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 22px;
+  height: 16px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  border-radius: 50% 50% 58% 58%;
+}
+
+.mouth {
+  position: absolute;
+  top: 29px;
+  left: 50%;
+  width: 30px;
+  height: 15px;
+  transform: translateX(-50%);
+  border-bottom: 4px solid var(--ink);
+  border-radius: 0 0 30px 30px;
+}
+
+.blush {
+  position: absolute;
+  top: 86px;
+  width: 22px;
+  height: 13px;
+  background: rgba(255, 158, 181, 0.75);
+  border-radius: 50%;
+}
+
+.blush-left {
+  left: 18px;
+}
+
+.blush-right {
+  right: 18px;
+}
+
+.body {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 5px;
+  width: 138px;
+  height: 112px;
+  transform: translateX(-50%);
+  background: var(--puppy);
+  border: 5px solid var(--ink);
+  border-radius: 48% 48% 38% 38%;
+}
+
+.belly {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  width: 72px;
+  height: 64px;
+  transform: translateX(-50%);
+  background: var(--cream);
+  border-radius: 50%;
+}
+
+.paw {
+  position: absolute;
+  bottom: -10px;
+  width: 42px;
+  height: 30px;
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 45% 45% 50% 50%;
+}
+
+.paw-left {
+  left: 13px;
+}
+
+.paw-right {
+  right: 13px;
+}
+
+.tail {
+  position: absolute;
+  right: -36px;
+  top: 18px;
+  width: 68px;
+  height: 28px;
+  border: 5px solid var(--ink);
+  border-left: 0;
+  border-radius: 0 30px 30px 0;
+  background: var(--puppy-dark);
+  transform-origin: left center;
+  animation: wag 0.85s ease-in-out infinite;
+}
+
+.message {
+  position: relative;
+  z-index: 1;
+  min-height: 24px;
+  margin: 4px 0 18px;
+  font-weight: 700;
+}
+
+.treat-button {
+  position: relative;
+  z-index: 1;
+  padding: 12px 22px;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  background: #ff7f9c;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 9px 0 #d85f78;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.treat-button:active {
+  transform: translateY(6px);
+  box-shadow: 0 3px 0 #d85f78;
+}
+
+.dog.is-excited .tail {
+  animation-duration: 0.25s;
+}
+
+.dog.is-excited .body {
+  animation: hop 0.4s ease-in-out 2;
+}
+
+.sparkle {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #ffd166;
+  clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 64%, 50% 100%, 39% 64%, 0 50%, 39% 36%);
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+
+.sparkle-one {
+  top: 42px;
+  left: 36px;
+}
+
+.sparkle-two {
+  top: 86px;
+  right: 30px;
+  animation-delay: 0.4s;
+}
+
+.sparkle-three {
+  bottom: 106px;
+  left: 31px;
+  animation-delay: 0.8s;
+}
+
+@keyframes wag {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes hop {
+  50% {
+    transform: translateX(-50%) translateY(-8px);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.75) rotate(0deg);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: scale(1.15) rotate(18deg);
+    opacity: 1;
+  }
+}
